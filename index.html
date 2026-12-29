@@ -385,6 +385,29 @@ audio{width:100%;max-width:420px}
 .log div:first-child{font-size:20px;padding:10px 12px}
 .blc ol{gap:10px}
 .blc label{font-size:18px}
+.whoov{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.6);display:grid;place-items:center;padding:16px;overflow:auto}
+.whocard{width:min(560px,100%);background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:22px 24px;display:grid;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.whocard h2{margin:0;font:800 28px/1.15 var(--fh)}
+.whohd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#whoForm{display:grid;gap:16px}
+.wf{display:grid;gap:6px}
+.wl{font:700 17px var(--fh)}
+.wf small{font-size:14px;color:var(--mute)}
+.clsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.clsg button{min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);font:700 18px var(--fh)}
+.clsg button[aria-checked=true]{background:var(--sun);color:#151515}
+.wf input{font:600 22px var(--fb);padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+#whoNum{width:130px;letter-spacing:.15em}
+.whomsg{margin:0;padding:10px 14px;border-radius:12px;border:2px solid var(--drums);font-size:16px}
+.whomsg.busy{border-color:var(--line);color:var(--mute)}
+.whomsg.q{border-color:var(--acc)}
+.btn.big{min-height:52px;font-size:19px;padding:10px 24px}
+.whochip i{background:#17b35a}.whochip.ing i{background:var(--sun)}.whochip.err i{background:var(--drums)}.whochip.gst i{background:#b9b4a6}
+.whop{position:absolute;right:max(16px,3vw);top:calc(100% + 8px);width:min(320px,calc(100vw - 32px));background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;display:grid;gap:10px;z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.whop p{margin:0}
+.whop .btn{justify-self:start}
+.hero .hello{margin:0 0 6px;font:700 20px var(--fh)}
+html.lock{overflow:hidden}
 </style>
 </head>
 <body>
@@ -395,10 +418,12 @@ audio{width:100%;max-width:420px}
   </a>
   <nav class="nav" id="nav" aria-label="Missions"></nav>
   <div class="tools">
+    <button class="pill whochip" id="whoChip" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="whoPop"><i></i><span id="whoTxt"></span></button>
     <button class="pill" id="midiPill" type="button"><i></i><span id="midiTxt"></span></button>
     <div class="seg" id="lang" role="group" aria-label="Language / Idioma / Langue"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="es" lang="es">ES</button><button type="button" data-l="fr" lang="fr">FR</button></div>
     <button class="gear" id="setBtn" type="button" aria-expanded="false" aria-controls="setPanel" data-ta="aria-label:set_t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8" stroke-linecap="round"/></svg></button>
   </div>
+  <div class="whop" id="whoPop" hidden><p id="whoPopT"></p><p class="small" id="whoSave"></p><button class="btn pri sm" type="button" id="whoOut"></button></div>
   <div class="setp" id="setPanel" hidden>
     <h3 data-t="set_t"></h3>
     <label class="srow"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-t="vol"></span><input type="range" id="vol" min="0" max="100" value="70"></label>
@@ -412,9 +437,10 @@ audio{width:100%;max-width:420px}
 <section class="view" id="v-home">
   <div class="hero"><div class="wrap">
     <div>
+      <p class="hello" id="heroHello" hidden></p>
       <h1 data-t="h_title"></h1>
       <p data-t="h_lead"></p>
-      <div class="row"><a class="btn pri" href="#midi" data-t="h_start"></a><a class="btn" href="#elements" data-t="h_jump"></a></div>
+      <div class="row"><a class="btn pri" id="heroGo" href="#midi" data-t="h_start"></a><a class="btn" href="#elements" data-t="h_jump"></a></div>
     </div>
     <div id="studio" role="img" data-ta="aria-label:h_pic"></div>
   </div></div>
@@ -571,6 +597,24 @@ audio{width:100%;max-width:420px}
   <div class="tc"><input id="tB" maxlength="16" aria-label="Team B"><div class="pts" id="pB">0</div><div class="pm"><button type="button" data-sc="B,-1" aria-label="-1">−</button><button type="button" data-sc="B,1" aria-label="+1">+</button></div></div>
   <button class="btn sm" id="tReset" type="button" data-t="reset" style="align-self:center"></button>
 </div>
+<div class="whoov" id="whoOv" hidden>
+  <div class="whocard" id="whoCard" role="dialog" aria-modal="true" aria-labelledby="whoT">
+    <div class="whohd"><h2 id="whoT" data-t="who_t"></h2><div class="seg" id="whoLang" role="group" aria-label="Language / Idioma / Langue"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="es" lang="es">ES</button><button type="button" data-l="fr" lang="fr">FR</button></div></div>
+    <form id="whoForm" novalidate>
+      <div class="wf"><span class="wl" id="whoClsL" data-t="who_cls"></span><div class="clsg" id="whoCls" role="radiogroup" aria-labelledby="whoClsL"></div></div>
+      <label class="wf"><span class="wl" data-t="who_name"></span><input id="whoName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false"><small data-t="who_name_h"></small></label>
+      <label class="wf"><span class="wl" data-t="who_num"></span><input id="whoNum" inputmode="numeric" maxlength="2" autocomplete="off"><small data-t="who_num_h"></small></label>
+      <p class="whomsg" id="whoMsg" role="alert" hidden></p>
+      <div class="row" id="whoAsk" hidden><button class="btn pri big" type="button" id="whoNewY" data-t="who_new_y"></button><button class="btn" type="button" id="whoNewN" data-t="who_new_n"></button></div>
+      <div class="row" id="whoBtns"><button class="btn pri big" type="submit" id="whoGo" data-t="who_go"></button></div>
+    </form>
+    <button class="linkbtn" type="button" id="whoGuest" data-t="who_guest"></button>
+  </div>
+  <div class="whocard" id="stillCard" role="dialog" aria-modal="true" aria-labelledby="stillT" hidden>
+    <h2 id="stillT"></h2>
+    <div class="row"><button class="btn pri big" type="button" id="stillY" data-t="who_yes"></button><button class="btn" type="button" id="stillN" data-t="who_switch"></button></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -579,8 +623,9 @@ const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={
+  hook:null,
   get(k,d){try{const v=localStorage.getItem('mhml:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
-  set(k,v){try{localStorage.setItem('mhml:'+k,JSON.stringify(v))}catch(e){}}
+  set(k,v){try{localStorage.setItem('mhml:'+k,JSON.stringify(v))}catch(e){}if(this.hook)this.hook(k)}
 };
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1636,7 +1681,7 @@ function midiUI(){
   if(!dw.hidden){const sel=$('#devSel');sel.innerHTML='<option value="all">'+esc(T('dev_all'))+'</option>'+MIDI.ins.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.name)+'</option>').join('');sel.value=MIDI.sel}
 }
 function pulsePill(){const p=$('#midiPill');p.classList.add('hit');clearTimeout(pillT);pillT=setTimeout(()=>p.classList.remove('hit'),90)}
-function onMidi(e){
+function onMidi(e){SY.act=Date.now();
   const d=e.data;if(!d||!d.length)return;const st=d[0],src=e.currentTarget||e.target;
   if(MIDI.sel!=='all'&&src&&src.id&&src.id!==MIDI.sel)return;
   if(st===0xF8){clockIn(e.timeStamp);return}
@@ -2479,6 +2524,7 @@ function route(){
   if(changed){if(SQ.on||SQ.q.length)sqStop();if(VIEW==='structure')rsStopAll();if(VIEW==='record'&&MIC.stream)micStop();if(window.speechSynthesis)speechSynthesis.cancel()}
   if(v==='structure')ytLoad();
   VIEW=v;
+  if(LV[v]&&store.get('last',null)!==v)store.set('last',v);
   if(changed){if(v==='midi'){const lv=curLv('midi');if(lv)flHintArm(lv.id)}else flHintHide()}
   for(const s of $$('.view'))s.hidden=s.id!=='v-'+v;
   for(const a of $$('#nav a'))if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -2494,18 +2540,205 @@ function renderAll(){
   for(const v in LV)renderStage(v);
   {const e=$('#flHint');if(e&&!e.hidden&&e.dataset.k)e.textContent=T(e.dataset.k)}
   for(const a of $$('#nav a'))if(a.dataset.v===VIEW)a.setAttribute('aria-current','page');
+  renderHero();whoChipUI();whoLangUI();
 }
 function applyLang(){
   document.documentElement.lang=LANGS[LI];
   for(const el of $$('[data-t]'))el.textContent=T(el.dataset.t);
   for(const el of $$('[data-ta]')){const [a,k]=el.dataset.ta.split(':');el.setAttribute(a,T(k))}
-  for(const b of $$('#lang button'))b.setAttribute('aria-pressed',b.dataset.l===LANGS[LI]);
+  for(const b of $$('#lang button,#whoLang button'))b.setAttribute('aria-pressed',b.dataset.l===LANGS[LI]);
   if(window.speechSynthesis)speechSynthesis.cancel();
   renderAll();
 }
 let soundHintT=0;
 function soundHint(){if(AU.ctx&&AU.ctx.state==='running')return;const now=Date.now();if(now-soundHintT>6000){soundHintT=now;toast(T('tap_sound'))}}
 function setOpen(on){$('#setPanel').hidden=!on;$('#setBtn').setAttribute('aria-expanded',on);if(!on){resetAsk=false;renderReset()}}
+
+/* ---------- each student's saved progress: sign in, save to the progress Sheet, Continue ---------- */
+const SYNC_URL='https://script.google.com/macros/s/AKfycbw-vj6V-8yD8rjKjQ0H_5kNp2qlSScML2vbCw1Npt3PYIlayY0u6DwIffTdWtUrqU5U/exec';   /* the progress Sheet's web app address; empty = progress stays on this computer only */
+const CLASSES=['5-1','5-2','5-3','6-1','6-2','6-3','7-1','7-2','7-3','8-1','8-2','8-3'];
+const PKEYS=['done','cur','bls','song','slots','sty','rsong','inst','lang','last'];   /* one student's work */
+const IDLE_MS=5*60e3,FRESH_MS=3*3600e3;
+const SY={on:false,who:null,guest:false,hello:'',dirty:false,busy:false,again:false,t:0,fail:0,state:'ok',act:Date.now(),whoT:0,flushP:null};
+const WF={cls:null,pending:null,busy:false,lang:null};
+const ssn=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('mhml:'+k);if(v===null)sessionStorage.removeItem('mhml:'+k);else sessionStorage.setItem('mhml:'+k,v)}catch(e){}return null};
+const lsDel=k=>{try{localStorage.removeItem('mhml:'+k)}catch(e){}};
+const syWait=ms=>new Promise(r=>setTimeout(r,ms));
+const toHome=()=>{history.replaceState(null,'',location.pathname+location.search+'#home');location.reload()};
+async function syCall(q){
+  try{const c=new AbortController(),to=setTimeout(()=>c.abort(),20000);
+    const r=await fetch(SYNC_URL,{method:'POST',body:JSON.stringify(q),signal:c.signal});clearTimeout(to);
+    if(!r.ok)return null;return await r.json()}catch(e){return null}
+}
+function syData(){const d={};for(const k of PKEYS){const v=store.get(k,undefined);if(v!==undefined)d[k]=v}return{v:1,at:Date.now(),d}}
+/* what Mr. Hu reads in the Sheet: always in English */
+function sySum(){
+  const en=k=>(S[k]||[k])[0],v=store.get('last',null);let now='';
+  if(v&&LV[v]){const m=MODS.find(x=>x[0]===v),i=curI(v),id=LV[v][i].id;now=en(m[1])+' · Level '+(i+1)+': '+(S[id+'_t']?en(id+'_t'):en(id))}
+  return{now,m:MODS.map(([v])=>MIS[v].filter(x=>DONE.has(x)).length+'/'+MIS[v].length),
+    bl:[['m_bl',1],['s_bl',2],['e_bl',3],['a_bl',4],['r_bl',5],['b_share',6]].filter(([id])=>DONE.has(id)).map(([,n])=>n).join(', ')};
+}
+function syPut(data){const d=(data&&data.d)||{};for(const k of PKEYS){try{if(k in d)localStorage.setItem('mhml:'+k,JSON.stringify(d[k]));else if(k!=='lang')localStorage.removeItem('mhml:'+k)}catch(e){}}}
+function syDirty(){SY.dirty=true;store.set('pend',1);syState('ing');clearTimeout(SY.t);SY.t=setTimeout(sySave,2500)}
+async function sySave(){
+  if(!SY.who)return false;
+  if(SY.busy){SY.again=true;return false}
+  SY.busy=true;SY.dirty=false;clearTimeout(SY.t);
+  const w=SY.who,data=syData(),r=await syCall({a:'save',cls:w.cls,name:w.name,num:w.num,data,sum:sySum()}),ok=!!(r&&r.ok);
+  SY.busy=false;
+  if(ok){SY.fail=0;store.set('syAt',data.at);if(!SY.dirty)lsDel('pend')}else{SY.dirty=true;SY.fail++}
+  if(SY.who===w)syState(ok?(SY.dirty?'ing':'ok'):'err');
+  if(SY.dirty&&SY.who===w){clearTimeout(SY.t);SY.t=setTimeout(sySave,ok&&SY.again?400:Math.min(60000,5000*Math.max(1,SY.fail)))}
+  SY.again=false;
+  return ok&&!SY.dirty;
+}
+/* pull newer work saved from another computer */
+async function syRefresh(){
+  if(!SY.who)return;const w=SY.who,r=await syCall({a:'open',cls:w.cls,name:w.name,num:w.num});
+  if(!r||!r.ok||!r.data||SY.who!==w)return;
+  if((r.data.at||0)>(store.get('syAt',0)||0)+1000&&!SY.dirty&&!SY.busy&&!store.get('pend',0)){syPut(r.data);store.set('syAt',r.data.at);location.reload()}
+}
+function syState(s){SY.state=s;whoChipUI()}
+function syActive(force){const now=Date.now();SY.act=now;if(SY.who&&(force||now-SY.whoT>60000)){SY.whoT=now;SY.who.t=now;store.set('who',SY.who)}}
+function whoChipUI(){
+  const c=$('#whoChip');if(!c)return;
+  if(!SY.on||(!SY.who&&!SY.guest)){c.hidden=true;$('#whoPop').hidden=true;return}
+  c.hidden=false;c.className='pill whochip'+(SY.guest?' gst':SY.state==='ok'?'':' '+SY.state);
+  const as=SY.guest?T('who_guest_p'):T('who_as',{n:SY.who.name,c:SY.who.cls});
+  $('#whoTxt').textContent=SY.guest?T('who_guest_chip'):SY.who.name+' · '+SY.who.cls;c.title=as;$('#whoPopT').textContent=as;
+  const sv=$('#whoSave');sv.hidden=SY.guest;sv.textContent=SY.guest?'':T(SY.state==='err'?'sv_err':SY.state==='ing'?'sv_ing':'sv_ok');
+  $('#whoOut').textContent=T(SY.guest?'who_signin':'who_done');
+}
+function whoPop(on){$('#whoPop').hidden=!on;$('#whoChip').setAttribute('aria-expanded',on)}
+function renderHero(){
+  const h=$('#heroHello'),g=$('#heroGo');if(!h||!g)return;
+  const on=!!(SY.on&&SY.who);h.hidden=!on;
+  if(on)h.textContent=T('who_hi',{n:SY.who.name})+(SY.hello==='new'?' '+T('who_rem',{x:SY.who.num}):'');
+  const v=store.get('last',null);
+  if(v&&LV[v]&&(DONE.size||CUR[v])){const m=MODS.find(x=>x[0]===v);g.href='#'+v;g.textContent=T('cont',{m:T(m[1]),l:curI(v)+1})}
+  else{g.href='#midi';g.textContent=T('h_start')}
+}
+function lockPage(on){for(const el of $$('claude-header,main,footer,#team'))el.inert=on;document.documentElement.classList.toggle('lock',on)}
+function renderCls(){$('#whoCls').innerHTML=CLASSES.map(c=>'<button type="button" role="radio" aria-checked="'+(WF.cls===c)+'" data-c="'+c+'">'+c+'</button>').join('')}
+function whoMsg(k,v,kind){const m=$('#whoMsg');if(!k){m.hidden=true;m.textContent='';delete m.dataset.k;return}m.hidden=false;m.className='whomsg'+(kind?' '+kind:'');m.dataset.k=k;m.dataset.v=JSON.stringify(v||{});m.textContent=T(k,v)}
+function whoLangUI(){
+  const m=$('#whoMsg');if(m&&!m.hidden&&m.dataset.k)m.textContent=T(m.dataset.k,JSON.parse(m.dataset.v||'{}'));
+  if(SY.who&&$('#stillT'))$('#stillT').textContent=T('who_still',{n:SY.who.name,c:SY.who.cls});
+}
+function whoAsk(on){$('#whoAsk').hidden=!on;$('#whoBtns').hidden=on}
+function whoBusy(on){WF.busy=on;for(const b of $$('#whoForm button,#whoGuest'))b.disabled=on;if(on)whoMsg('who_busy',null,'busy')}
+function showWho(){
+  $('#whoOv').hidden=false;$('#stillCard').hidden=true;$('#whoCard').hidden=false;
+  WF.cls=null;WF.pending=null;WF.lang=null;$('#whoName').value='';$('#whoNum').value='';whoAsk(false);whoMsg(null);renderCls();lockPage(true);
+  setTimeout(()=>{const b=$('#whoCls button');if(b)b.focus()},50);
+}
+function showStill(){
+  if(!SY.who)return;whoPop(false);
+  $('#whoOv').hidden=false;$('#whoCard').hidden=true;$('#stillCard').hidden=false;lockPage(true);
+  $('#stillT').textContent=T('who_still',{n:SY.who.name,c:SY.who.cls});setTimeout(()=>$('#stillY').focus(),50);
+}
+async function whoSubmit(e){
+  if(e)e.preventDefault();if(WF.busy)return;
+  const cls=WF.cls,name=$('#whoName').value.trim().replace(/\s+/g,' '),num=parseInt($('#whoNum').value,10);
+  if(!cls||!name||!(num>=1&&num<=99)){whoMsg('who_missing');return}
+  whoBusy(true);if(SY.flushP)await SY.flushP;
+  const r=await syCall({a:'open',cls,name,num});whoBusy(false);
+  if(!r){whoMsg('who_net');return}
+  if(!r.ok){whoMsg(r.error==='number'?'who_bad_num':r.error==='wait'?'who_wait':'who_net');return}
+  if(r.status==='none'){WF.pending={cls,name,num};whoAsk(true);whoMsg('who_new_q',{n:name,c:cls},'q');return}
+  whoEnter({cls,name:r.name||name,num},r.data,r.status==='new');
+}
+async function whoNew(){
+  const p=WF.pending;if(!p||WF.busy)return;whoBusy(true);
+  const r=await syCall({a:'open',cls:p.cls,name:p.name,num:p.num,create:true});whoBusy(false);
+  if(!r||!r.ok){whoAsk(false);whoMsg(r&&r.error==='number'?'who_bad_num':r&&r.error==='wait'?'who_wait':'who_net');return}
+  whoEnter({cls:p.cls,name:r.name||p.name,num:p.num},r.data,r.status==='new');
+}
+function whoFix(){WF.pending=null;whoAsk(false);whoMsg(null);const n=$('#whoName');n.focus();n.select()}
+/* this computer now holds this student's saved work */
+function whoEnter(w,data,isNew){
+  syPut(data);if(WF.lang||!(data&&data.d&&'lang' in data.d))store.set('lang',WF.lang||LANGS[LI]);   /* a language picked on the sign-in screen wins */
+  store.set('who',{cls:w.cls,name:w.name,num:w.num,t:Date.now()});store.set('syAt',(data&&data.at)||0);lsDel('pend');
+  ssn('guest',null);ssn('hello',isNew?'new':'back');toHome();
+}
+async function whoGuest(){
+  if(WF.busy)return;if(SY.flushP){whoBusy(true);await SY.flushP;whoBusy(false)}
+  for(const k of PKEYS)if(k!=='lang')lsDel(k);lsDel('who');lsDel('pend');lsDel('syAt');ssn('guest','1');toHome();
+}
+/* Done for today: save, then clear this computer for the next student */
+async function whoOut(){
+  if(SY.guest){ssn('guest',null);for(const k of PKEYS)if(k!=='lang')lsDel(k);toHome();return true}
+  const b=$('#whoOut');b.disabled=true;
+  for(let i=0;i<60&&SY.busy;i++)await syWait(200);
+  if(SY.dirty||store.get('pend',0))await sySave();
+  b.disabled=false;
+  if(SY.dirty||store.get('pend',0)){toast(T('who_out_fail'));return false}
+  for(const k of PKEYS)lsDel(k);lsDel('who');lsDel('pend');lsDel('syAt');toHome();return true;
+}
+function syInit(){
+  SY.on=!!SYNC_URL&&!IN_FRAME;if(!SY.on)return;
+  store.hook=k=>{if(SY.who&&PKEYS.includes(k))syDirty()};
+  const w=store.get('who',null),ok=!!(w&&w.cls&&w.name&&w.num),age=ok&&w.t?Date.now()-w.t:Infinity;
+  if(ok&&age<FRESH_MS){
+    SY.who=w;SY.act=w.t||Date.now();SY.whoT=SY.act;SY.state=store.get('pend',0)?'ing':'ok';
+    if(store.get('pend',0))SY.t=setTimeout(sySave,1500);
+    if(age>IDLE_MS)showStill();else syRefresh();
+  }else if(ssn('guest')){SY.guest=true}
+  else{
+    if(ok&&store.get('pend',0)){SY.who=w;const p=sySave();SY.who=null;SY.flushP=p.finally(()=>{SY.flushP=null})}
+    lsDel('who');showWho();
+  }
+  const hi=ssn('hello');if(hi&&SY.who){SY.hello=hi;ssn('hello',null)}
+  whoChipUI();renderHero();
+  for(const ev of ['pointerdown','keydown'])document.addEventListener(ev,()=>syActive(),{capture:true,passive:true});
+  setInterval(()=>{if(SY.who&&$('#whoOv').hidden&&Date.now()-SY.act>IDLE_MS)showStill()},15000);
+  addEventListener('pagehide',()=>{if(!SY.who||!(SY.dirty||SY.busy||store.get('pend',0)))return;
+    try{const w=SY.who;navigator.sendBeacon(SYNC_URL,new Blob([JSON.stringify({a:'save',cls:w.cls,name:w.name,num:w.num,data:syData(),sum:sySum()})],{type:'text/plain;charset=UTF-8'}))}catch(e){}});
+  $('#whoCls').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;WF.cls=b.dataset.c;for(const x of $$('#whoCls button'))x.setAttribute('aria-checked',x===b);$('#whoName').focus()});
+  $('#whoForm').addEventListener('submit',whoSubmit);
+  $('#whoNum').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,2);if(v!==e.target.value)e.target.value=v});
+  $('#whoNewY').addEventListener('click',whoNew);$('#whoNewN').addEventListener('click',whoFix);
+  $('#whoGuest').addEventListener('click',whoGuest);
+  $('#stillY').addEventListener('click',()=>{$('#whoOv').hidden=true;lockPage(false);syActive(true);syRefresh()});
+  $('#stillN').addEventListener('click',async()=>{$('#whoOv').hidden=true;lockPage(false);await whoOut()});
+  $('#whoLang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;LI=LANGS.indexOf(b.dataset.l);WF.lang=LANGS[LI];store.set('lang',LANGS[LI]);applyLang()});
+  $('#whoChip').addEventListener('click',()=>whoPop($('#whoPop').hidden));
+  $('#whoOut').addEventListener('click',()=>{whoPop(false);whoOut()});
+  document.addEventListener('click',e=>{if(!$('#whoPop').hidden&&!e.target.closest('#whoPop,#whoChip'))whoPop(false)});
+}
+Object.assign(S,{
+who_t:["Who's working today?","¿Quién trabaja hoy?","Qui travaille aujourd'hui ?"],
+who_cls:["Your class","Tu clase","Ta classe"],
+who_name:["Your first name","Tu nombre","Ton prénom"],
+who_name_h:["Type it the same way every time. Same name as a classmate? Add your last initial.","Escríbelo igual cada vez. ¿Te llamas igual que alguien de tu clase? Agrega la inicial de tu apellido.","Écris-le toujours pareil. Même prénom qu'un camarade ? Ajoute l'initiale de ton nom."],
+who_num:["Your secret number (1–99)","Tu número secreto (1–99)","Ton numéro secret (1–99)"],
+who_num_h:["Pick one you'll remember, and keep it to yourself.","Elige uno que vayas a recordar y no se lo digas a nadie.","Choisis-en un dont tu te souviendras, et garde-le pour toi."],
+who_go:["Let's go","¡Vamos!","C'est parti"],
+who_guest:["Just trying it out? Practice without saving","¿Solo vas a probar? Practica sin guardar","Tu veux juste essayer ? Entraîne-toi sans enregistrer"],
+who_new_q:["We don't have {n} in {c} yet. Is this your first time?","Todavía no hay nadie llamado {n} en {c}. ¿Es tu primera vez?","Il n'y a pas encore de {n} en {c}. C'est ta première fois ?"],
+who_new_y:["Yes, first time","Sí, es mi primera vez","Oui, c'est la première fois"],
+who_new_n:["No, I'll fix my name","No, voy a corregir mi nombre","Non, je corrige mon prénom"],
+who_bad_num:["That number doesn't match this name. Try again, or ask Mr. Hu.","Ese número no coincide con este nombre. Intenta otra vez o pregúntale a Mr. Hu.","Ce numéro ne correspond pas à ce prénom. Réessaie ou demande à Mr. Hu."],
+who_wait:["Too many tries. Ask Mr. Hu, or wait 10 minutes.","Demasiados intentos. Pregúntale a Mr. Hu o espera 10 minutos.","Trop d'essais. Demande à Mr. Hu ou attends 10 minutes."],
+who_net:["Can't reach the progress sheet. Check the internet and try again, or practice without saving.","No se puede conectar con la hoja de progreso. Revisa el internet e intenta otra vez, o practica sin guardar.","Impossible de joindre la feuille de progrès. Vérifie internet et réessaie, ou entraîne-toi sans enregistrer."],
+who_missing:["Pick your class, then type your name and your number.","Elige tu clase y luego escribe tu nombre y tu número.","Choisis ta classe, puis écris ton prénom et ton numéro."],
+who_busy:["Checking…","Revisando…","Vérification…"],
+who_hi:["Hi, {n}!","¡Hola, {n}!","Salut, {n} !"],
+who_rem:["Remember your secret number: {x}.","Recuerda tu número secreto: {x}.","Retiens ton numéro secret : {x}."],
+who_still:["Is this still {n} ({c})?","¿Todavía eres {n} ({c})?","C'est toujours toi, {n} ({c}) ?"],
+who_yes:["Yes, it's me","Sí, soy yo","Oui, c'est moi"],
+who_switch:["No, switch student","No, cambiar de estudiante","Non, changer d'élève"],
+who_done:["Done for today","Terminé por hoy","Fini pour aujourd'hui"],
+who_as:["Signed in as {n} ({c})","Sesión de {n} ({c})","Session de {n} ({c})"],
+who_guest_chip:["Not saving","Sin guardar","Sans enregistrer"],
+who_guest_p:["Your work stays on this computer only.","Tu trabajo solo se queda en esta computadora.","Ton travail reste seulement sur cet ordinateur."],
+who_signin:["Sign in","Entrar","Se connecter"],
+who_out_fail:["Couldn't save. Check the internet, then press Done for today again.","No se pudo guardar. Revisa el internet y presiona Terminé por hoy otra vez.","Impossible d'enregistrer. Vérifie internet, puis appuie encore sur Fini pour aujourd'hui."],
+sv_ok:["Saved","Guardado","Enregistré"],
+sv_ing:["Saving…","Guardando…","Enregistrement…"],
+sv_err:["Not saved yet. Check the internet; it will keep trying.","Aún no se guardó. Revisa el internet; lo seguirá intentando.","Pas encore enregistré. Vérifie internet ; ça va réessayer."],
+cont:["Continue: {m} · Level {l}","Continuar: {m} · Nivel {l}","Continuer : {m} · Niveau {l}"]
+});
 
 function init(){
   $('#lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;LI=LANGS.indexOf(b.dataset.l);store.set('lang',LANGS[LI]);applyLang()});
@@ -2557,7 +2790,7 @@ function init(){
   document.addEventListener('keydown',()=>{au()},{once:true,capture:true});
   window.addEventListener('hashchange',route);
   if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(VIEW==='structure'){drawSt();if(MP.i>=0)mapAt(MP.i,0,true)}else if(VIEW==='arrange')arEnergy()});ro.observe($('#stTl'));ro.observe($('#arGrid'));ro.observe($('#mapBox'))}
-  applyLang();midiInit();route();
+  applyLang();midiInit();route();syInit();
 }
 init();
 
