@@ -273,6 +273,15 @@ audio{width:100%;max-width:420px}
 .blc label{display:flex;gap:10px;align-items:flex-start;font-size:16px;cursor:pointer;padding:4px 0}
 .blc input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ok)}
 .blc .lk{display:flex;flex-wrap:wrap;gap:8px}
+.blc .asg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-radius:12px;background:var(--sun);color:#151515}
+.blc .asg .al{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.blc .asg b{font:700 20px/1.25 var(--fh);flex:1 1 12em}
+.blc .asg .btn.pri{background:#1f5bff;border-color:#1f5bff;color:#fff}
+.blc .join{justify-self:start;font-size:14px;color:var(--mute);text-decoration:underline}
+.blmap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.blmap .ch{display:inline-flex;align-items:baseline;padding:4px 11px;border-radius:999px;background:var(--c);color:#fff;font:700 15px/1.2 var(--fh)}
+.blmap .ch .en{color:#fff;opacity:.85}
+.blmap .ar{color:var(--mute);font-weight:700}
 .team{position:fixed;right:14px;bottom:14px;z-index:40;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px;display:flex;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .team[hidden]{display:none}
 .team .tc{display:grid;gap:4px;justify-items:center;min-width:110px;padding:6px 8px;border-radius:12px;background:var(--panel)}
@@ -439,6 +448,7 @@ audio{width:100%;max-width:420px}
       <div class="wid" data-w="scale"><div class="scaleout" id="scaleOut">–</div></div>
       <div class="wid" data-w="jam"><div class="row"><button class="btn pri" id="jamBtn" type="button"></button><span class="note" id="jamTip" hidden data-t="jam_tip"></span></div></div>
       <div class="wid" data-w="tour"><div id="tourSvg"></div><div class="tinfo" id="tinfo" aria-live="polite"></div></div>
+      <div class="wid" data-w="bl"><div class="blcard"></div></div>
       <p class="tnote" id="flHint" role="status" hidden></p>
       <div class="lvok" role="status" hidden></div>
       <div class="lvnav"><button class="btn" type="button" data-prev></button><span class="sp"></span><button class="btn" type="button" data-next></button></div>
@@ -465,6 +475,7 @@ audio{width:100%;max-width:420px}
         <div class="row"><button class="btn pri" id="stPlay" type="button"></button><button class="btn" id="stClear" type="button" data-t="clear"></button><span class="note" id="stLen"></span></div>
       </div>
       <div class="wid" data-w="now"><div class="nowp" id="stNow"></div></div>
+      <div class="wid" data-w="bl"><div class="blcard"></div></div>
       <div class="lvok" role="status" hidden></div>
       <div class="lvnav"><button class="btn" type="button" data-prev></button><span class="sp"></span><button class="btn" type="button" data-next></button></div>
     </div>
@@ -487,6 +498,7 @@ audio{width:100%;max-width:420px}
         <div class="row"><button class="btn pri" id="elPlay" type="button"></button><button class="btn" id="elRand" type="button" data-t="random"></button><button class="btn" id="elClear" type="button" data-t="clear"></button><div class="meter5" id="el5" aria-hidden="true"></div><span class="small" id="elMsg"></span></div>
       </div>
       <div class="wid" data-w="game"><div class="game" id="game"></div></div>
+      <div class="wid" data-w="bl"><div class="blcard"></div></div>
       <div class="lvok" role="status" hidden></div>
       <div class="lvnav"><button class="btn" type="button" data-prev></button><span class="sp"></span><button class="btn" type="button" data-next></button></div>
     </div>
@@ -506,6 +518,7 @@ audio{width:100%;max-width:420px}
         <div class="row"><button class="btn pri" id="arPlay" type="button"></button><button class="btn sm" type="button" id="preAll" data-pre="all" data-t="pre_all"></button><button class="btn sm" type="button" id="preReset" data-pre="pro" data-t="pre_reset"></button><button class="btn sm" type="button" id="addBridge" data-t="add_bridge" hidden></button></div>
       </div>
       <div class="wid" data-w="export"><div class="row"><button class="btn sun" id="arMidi" type="button"></button></div><p class="small" id="arOut" aria-live="polite"></p></div>
+      <div class="wid" data-w="bl"><div class="blcard"></div></div>
       <div class="lvok" role="status" hidden></div>
       <div class="lvnav"><button class="btn" type="button" data-prev></button><span class="sp"></span><button class="btn" type="button" data-next></button></div>
     </div>
@@ -529,6 +542,7 @@ audio{width:100%;max-width:420px}
         <p class="note" id="micNote"></p>
       </div>
       <div class="wid" data-w="rec"><div class="row"><button class="btn" id="recBtn" type="button" disabled></button><span class="note" id="recTxt"></span></div><audio id="take" controls hidden></audio></div>
+      <div class="wid" data-w="bl"><div class="blcard"></div></div>
       <div class="lvok" role="status" hidden></div>
       <div class="lvnav"><button class="btn" type="button" data-prev></button><span class="sp"></span><button class="btn" type="button" data-next></button></div>
     </div>
@@ -542,7 +556,7 @@ audio{width:100%;max-width:420px}
       <div class="lvtop"><span class="lvn"></span></div>
       <div class="lvtitle"><h2 class="lvt"></h2><button type="button" class="say" data-say></button></div>
       <p class="lvp"></p>
-      <div class="wid" data-w="bl"><div id="blCard"></div></div>
+      <div class="wid" data-w="bl"><div class="blcard" id="blCard"></div></div>
       <div class="lvok" role="status" hidden></div>
       <div class="lvnav"><button class="btn" type="button" data-prev></button><span class="sp"></span><button class="btn" type="button" data-next></button></div>
     </div>
@@ -2056,19 +2070,57 @@ function renderChain(){
 
 /* ---------- BandLab missions ---------- */
 const BLH='https://help.bandlab.com/hc/en-us/';
+const EDU='https://edu.bandlab.com';
 const BL=[
-  {id:'b_open',n:3,lk:[['https://edu.bandlab.com','lk_edu']]},
+  {id:'b_open',n:3,as:'Mission 6: Final song',lk:[[EDU,'lk_open']]},
   {id:'b_flkey',n:3,lk:[[BLH+'articles/58150962949785-Connecting-MIDI-Devices','lk_midi']]},
   {id:'b_import',n:3,lk:[[BLH+'articles/900003008403-Importing-Audio-and-MIDI-Files','lk_import'],[BLH+'articles/360036010533-Supported-Import-and-Export-File-Formats','lk_fmt']]},
   {id:'b_record',n:3,lk:[[BLH+'sections/360003385054-Studio','lk_studio']]},
   {id:'b_knobs',n:2,lk:[[BLH+'articles/900000187966-Mapping-your-MIDI-device','lk_map']]},
-  {id:'b_share',n:3,lk:[[BLH+'articles/360036010533-Supported-Import-and-Export-File-Formats','lk_fmt']]}
+  {id:'b_share',n:3,lk:[[BLH+'articles/360036010533-Supported-Import-and-Export-File-Formats','lk_fmt']]},
+  /* the last level of missions 1-5: do it in BandLab and turn it in there */
+  {id:'m_bl',as:'Mission 1: MIDI & FLkey',join:1,it:['bl_go','m_bl1','m_bl2','bl_sub'],lk:[[EDU,'lk_open']]},
+  {id:'s_bl',as:'Mission 2: Song structure',it:['bl_go','s_bl1','s_bl2','bl_sub'],map:['verse','chorus','verse','chorus'],mi:2,lk:[[EDU,'lk_open']]},
+  {id:'e_bl',as:'Mission 3: The 5 elements',it:['bl_go','e_bl1','e_bl2','bl_sub'],map:['drums','bass','vocal','ear','pads'],mi:1,el:1,lk:[[EDU,'lk_open']]},
+  {id:'a_bl',as:'Mission 4: Arrangement',it:['bl_go','a_bl1','a_bl2','bl_sub'],map:['intro','verse','chorus','verse','chorus','outro'],mi:1,lk:[[EDU,'lk_open']]},
+  {id:'r_bl',as:'Mission 5: Recording',it:['bl_go','r_bl1','r_bl2','r_bl3','bl_sub'],lk:[[EDU,'lk_open']]}
 ];
+const blItems=m=>m.it||Array.from({length:m.n},(_,i)=>m.id+(i+1));
+/* ---------- BandLab task at the end of each mission ---------- */
+const BLT=["Take it to BandLab","Llévalo a BandLab","Passe à BandLab"];
+const BLK=["Turned in! Mr. Hu will see it in BandLab.","¡Entregado! Mr. Hu lo verá en BandLab.","Rendu ! Mr. Hu le verra dans BandLab."];
+Object.assign(S,{
+bl_asg:["Assignment","Tarea","Devoir"],
+lk_open:["Open BandLab","Abrir BandLab","Ouvrir BandLab"],
+bl_join:["First time? Join your class with Mr. Hu's code.","¿Primera vez? Únete a tu clase con el código de Mr. Hu.","Première fois ? Rejoins ta classe avec le code de Mr. Hu."],
+bl_go:["Open BandLab, go to your class, open this assignment and press Start Assignment.","Abre BandLab, entra a tu clase, abre esta tarea y presiona Start Assignment.","Ouvre BandLab, va dans ta classe, ouvre ce devoir et appuie sur Start Assignment."],
+bl_sub:["Save. Leave the Studio, then press Submit on the assignment.","Guarda. Sal del Studio y presiona Submit en la tarea.","Enregistre. Quitte le Studio, puis appuie sur Submit dans le devoir."],
+m_bl_t:BLT,s_bl_t:BLT,e_bl_t:BLT,a_bl_t:BLT,r_bl_t:BLT,
+m_bl_k:BLK,s_bl_k:BLK,e_bl_k:BLK,a_bl_k:BLK,r_bl_k:BLK,
+m_bl_p:["Use your FLkey inside BandLab.","Usa tu FLkey dentro de BandLab.","Utilise ton FLkey dans BandLab."],
+m_bl1:["Add a Virtual Instrument track. Record 4 bars on the keys: some notes soft, some loud.","Agrega una pista de Virtual Instrument. Graba 4 compases en las teclas: unas notas suaves y otras fuertes.","Ajoute une piste Virtual Instrument. Enregistre 4 mesures au clavier : des notes douces et des notes fortes."],
+m_bl2:["Add another Virtual Instrument track, pick a drum kit, and record a beat with the pads.","Agrega otra pista de Virtual Instrument, elige una batería (drum kit) y graba un ritmo con los pads.","Ajoute une autre piste Virtual Instrument, choisis une batterie (drum kit) et enregistre un rythme avec les pads."],
+s_bl_p:["Build a verse and a chorus in BandLab.","Arma un verso y un coro en BandLab.","Construis un couplet et un refrain dans BandLab."],
+s_bl1:["Use loops to make a 4-bar Verse and a 4-bar Chorus. Make the Chorus sound bigger.","Usa loops para hacer un Verso de 4 compases y un Coro de 4 compases. Haz que el Coro suene más grande.","Utilise des boucles pour faire un Couplet de 4 mesures et un Refrain de 4 mesures. Le Refrain doit sonner plus grand."],
+s_bl2:["Copy them into this order:","Cópialos en este orden:","Copie-les dans cet ordre :"],
+e_bl_p:["Build all 5 elements in BandLab.","Arma los 5 elementos en BandLab.","Construis les 5 éléments dans BandLab."],
+e_bl1:["Make 8 bars with one track for each element:","Haz 8 compases con una pista para cada elemento:","Fais 8 mesures avec une piste pour chaque élément :"],
+e_bl2:["Rename each track with its element's name.","Ponle a cada pista el nombre de su elemento.","Renomme chaque piste avec le nom de son élément."],
+a_bl_p:["Make your song grow and shrink in BandLab.","Haz que tu canción suba y baje en BandLab.","Fais monter et descendre ta chanson dans BandLab."],
+a_bl1:["Use loops to build a song in this order:","Usa loops para armar una canción en este orden:","Utilise des boucles pour construire une chanson dans cet ordre :"],
+a_bl2:["Intro: 1 element. Chorus: the most elements. Verse 2: more than Verse 1.","Intro: 1 elemento. Coro: la mayor cantidad. Verso 2: más que el Verso 1.","Intro : 1 élément. Refrain : le plus d'éléments. Couplet 2 : plus que le Couplet 1."],
+r_bl_p:["Record your voice in BandLab.","Graba tu voz en BandLab.","Enregistre ta voix dans BandLab."],
+r_bl1:["Add a Voice/Mic track and choose the audio interface as the input.","Agrega una pista de Voz/Micrófono y elige la interfaz de audio como entrada.","Ajoute une piste Voix/Micro et choisis l'interface audio comme entrée."],
+r_bl2:["Headphones on. Add a loop, then record 4 lines over it: sing, rap or talk.","Audífonos puestos. Agrega un loop y graba 4 líneas encima: canta, rapea o habla.","Casque sur les oreilles. Ajoute une boucle, puis enregistre 4 lignes dessus : chante, rappe ou parle."],
+r_bl3:["Listen back. Clear voice, no red? If not, fix the gain and record again.","Escucha. ¿Voz clara y sin rojo? Si no, ajusta la ganancia y graba otra vez.","Réécoute. Voix claire, pas de rouge ? Sinon, règle le gain et recommence."],
+b_open3:["Open this assignment and press Start Assignment.","Abre esta tarea y presiona Start Assignment.","Ouvre ce devoir et appuie sur Start Assignment."],
+b_share2:["Save. Leave the Studio, then press Submit on the assignment.","Guarda. Sal del Studio y presiona Submit en la tarea.","Enregistre. Quitte le Studio, puis appuie sur Submit dans le devoir."]
+});
 const BLS=store.get('bls',{});
 function blChange(e){
   const c=e.target.closest('[data-bl]');if(!c)return;const [id,i]=c.dataset.bl.split(','),m=BL.find(x=>x.id===id);
   (BLS[id]=BLS[id]||[])[+i]=c.checked;store.set('bls',BLS);
-  if(m&&BLS[id].filter(Boolean).length===m.n){complete(id);renderBlCard(id)}
+  if(m&&BLS[id].filter(Boolean).length===blItems(m).length){complete(id);renderBlCard(id)}
 }
 
 
@@ -2076,11 +2128,11 @@ function blChange(e){
 const LV={
   midi:[{id:'m_conn',w:['connect']},{id:'m_first',w:['kb']},{id:'m_sound',w:['sound','kb']},{id:'m_mc',w:['kb']},{id:'m_vel',w:['kb']},{id:'m_oct',w:['kb']},
     {id:'m_knob',w:['ctl','msg']},{id:'m_bend',w:['sound','kb','ctl']},{id:'m_pads',w:['pads','msg']},
-    {id:'m_scale',w:['scale','kb'],fl:1},{id:'m_chord',w:['kb','msg'],fl:1},{id:'m_arp',w:['kb'],fl:1},{id:'m_play',w:['jam','kb'],fl:1},{id:'m_free',w:['jam','kb','tour'],info:1}],
-  structure:[{id:'s_meet',w:['yt','secs']},{id:'s_vs',w:['yt','vc']},{id:'s_words',w:['yt','words']},{id:'s_map',w:['yt','map']},{id:'s_detect',w:['yt','detect']},{id:'s_build',w:['yt','arr','now']},{id:'s_vc',w:['yt','arr']},{id:'s_first',w:['yt','arr']},{id:'s_cc',w:['yt','arr']},{id:'s_bridge',w:['yt','arr']},{id:'s_pop',w:['yt','arr','now']}],
-  elements:[{id:'e_meet',w:['meet5']},{id:'e_full',w:['build']},{id:'e_drums3',w:['build']},{id:'e_rhythm',w:['build']},{id:'e_game',w:['game']}],
-  arrange:[{id:'a_idea',w:['fit'],info:1},{id:'a_flat',w:['grid']},{id:'a_intro',w:['grid']},{id:'a_chorus',w:['grid']},{id:'a_verse2',w:['grid']},{id:'a_bridge',w:['grid']},{id:'a_midi',w:['export']}],
-  record:[{id:'r_chain',w:['chain'],info:1},{id:'r_pos',w:['tips'],info:1},{id:'r_green',w:['meter']},{id:'r_clip_m',w:['meter']},{id:'r_take',w:['meter','rec']}],
+    {id:'m_scale',w:['scale','kb'],fl:1},{id:'m_chord',w:['kb','msg'],fl:1},{id:'m_arp',w:['kb'],fl:1},{id:'m_play',w:['jam','kb'],fl:1},{id:'m_free',w:['jam','kb','tour'],info:1},{id:'m_bl',w:['bl']}],
+  structure:[{id:'s_meet',w:['yt','secs']},{id:'s_vs',w:['yt','vc']},{id:'s_words',w:['yt','words']},{id:'s_map',w:['yt','map']},{id:'s_detect',w:['yt','detect']},{id:'s_build',w:['yt','arr','now']},{id:'s_vc',w:['yt','arr']},{id:'s_first',w:['yt','arr']},{id:'s_cc',w:['yt','arr']},{id:'s_bridge',w:['yt','arr']},{id:'s_pop',w:['yt','arr','now']},{id:'s_bl',w:['bl']}],
+  elements:[{id:'e_meet',w:['meet5']},{id:'e_full',w:['build']},{id:'e_drums3',w:['build']},{id:'e_rhythm',w:['build']},{id:'e_game',w:['game']},{id:'e_bl',w:['bl']}],
+  arrange:[{id:'a_idea',w:['fit'],info:1},{id:'a_flat',w:['grid']},{id:'a_intro',w:['grid']},{id:'a_chorus',w:['grid']},{id:'a_verse2',w:['grid']},{id:'a_bridge',w:['grid']},{id:'a_midi',w:['export']},{id:'a_bl',w:['bl']}],
+  record:[{id:'r_chain',w:['chain'],info:1},{id:'r_pos',w:['tips'],info:1},{id:'r_green',w:['meter']},{id:'r_clip_m',w:['meter']},{id:'r_take',w:['meter','rec']},{id:'r_bl',w:['bl']}],
   bandlab:[{id:'b_open',w:['bl']},{id:'b_flkey',w:['bl']},{id:'b_import',w:['bl']},{id:'b_record',w:['bl']},{id:'b_knobs',w:['bl']},{id:'b_share',w:['bl']}]
 };
 const MIS={};for(const v in LV)MIS[v]=LV[v].map(l=>l.id);
@@ -2317,10 +2369,15 @@ const TIPIC=[
   '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="8" y="12" width="48" height="40" rx="8" fill="currentColor" opacity=".12"/><rect x="16" y="22" width="10" height="20" rx="4"/><rect x="38" y="22" width="10" height="20" rx="4"/><rect x="18" y="34" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="40" y="34" width="6" height="6" rx="1.5" fill="currentColor"/></svg>'
 ];
 function renderTips(){$('#tips').innerHTML=[1,2,3,4].map(i=>'<div class="tip">'+TIPIC[i-1]+'<span>'+esc(T('tip'+i))+'</span></div>').join('')}
+function blBox(id){for(const v in MIS)if(MIS[v].includes(id)){const st=$('[data-stage="'+v+'"]');return st&&st.querySelector('.blcard')}return null}
+/* coloured chips for a song order or the 5 elements; data-tts is what read-aloud says */
+function blMap(m){return'<span class="blmap" data-tts="'+esc(m.map.map(nm).join(', '))+'">'+m.map.map((k,i)=>(!m.el&&i?'<span class="ar" aria-hidden="true">→</span>':'')+'<span class="ch" style="--c:var(--'+k+')">'+term(k)+'</span>').join('')+'</span>'}
 function renderBlCard(id){
-  const m=BL.find(x=>x.id===id),box=$('#blCard');if(!m){box.innerHTML='';return}const st=BLS[id]||[];let s='';
-  for(let i=0;i<m.n;i++)s+='<li><label><input type="checkbox" data-bl="'+id+','+i+'"'+(st[i]?' checked':'')+'><span>'+esc(T(id+(i+1)))+'</span></label></li>';
-  box.innerHTML='<div class="blc'+(DONE.has(id)?' done':'')+'"><ol>'+s+'</ol>'+(m.lk.length?'<div class="lk">'+m.lk.map(([u,k])=>'<a class="btn sm" href="'+u+'" target="_blank" rel="noopener">'+esc(T(k))+' ↗</a>').join('')+'</div>':'')+'</div>';
+  const m=BL.find(x=>x.id===id),box=blBox(id);if(!box)return;if(!m){box.innerHTML='';return}const st=BLS[id]||[];let s='';
+  blItems(m).forEach((k,i)=>{s+='<li><label><input type="checkbox" data-bl="'+id+','+i+'"'+(st[i]?' checked':'')+'><span><span class="tx">'+esc(T(k))+'</span>'+(m.map&&m.mi===i?blMap(m):'')+'</span></label></li>'});
+  const lk=m.lk.map(([u,k],j)=>'<a class="btn '+(m.as&&!j?'pri':'sm')+'" href="'+u+'" target="_blank" rel="noopener">'+esc(T(k))+' ↗</a>');
+  const asg=m.as?'<div class="asg"><span class="al">'+esc(T('bl_asg'))+'</span><b>'+esc(m.as)+'</b>'+lk.shift()+'</div>'+(m.join?'<a class="join" href="'+EDU+'/join" target="_blank" rel="noopener">'+esc(T('bl_join'))+' ↗</a>':''):'';
+  box.innerHTML='<div class="blc'+(DONE.has(id)?' done':'')+'">'+asg+'<ol>'+s+'</ol>'+(lk.length?'<div class="lk">'+lk.join('')+'</div>':'')+'</div>';
 }
 function renderFit(){
   const cols=['intro','verse','pre','chorus','bridge','outro'];
@@ -2353,7 +2410,12 @@ function speak(btn){
   if(btn.classList.contains('on')){sy.cancel();btn.classList.remove('on');return}
   sy.cancel();$$('.say.on').forEach(b=>b.classList.remove('on'));
   const st=btn.closest('.stage'),box=btn.closest('.tinfo');let txt='';
-  if(st)txt=[st.querySelector('.lvt'),st.querySelector('.lvp'),st.querySelector('.lvok:not([hidden])')].filter(Boolean).map(e=>e.textContent.trim()).join('. ');
+  if(st){const p=[st.querySelector('.lvt'),st.querySelector('.lvp')].filter(Boolean).map(e=>e.textContent.trim());
+    const bc=st.querySelector('.wid[data-w="bl"]:not([hidden]) .blc');
+    if(bc){const a=bc.querySelector('.asg b');if(a)p.push(T('bl_asg')+': '+a.textContent.trim());
+      for(const sp of bc.querySelectorAll('label>span')){const t=sp.querySelector('.tx'),mp=sp.querySelector('.blmap');p.push((t||sp).textContent.trim()+(mp?' '+mp.dataset.tts:''))}}
+    const ok=st.querySelector('.lvok:not([hidden])');if(ok)p.push(ok.textContent.trim());
+    txt=p.filter(Boolean).map(x=>x.replace(/\s*\.$/,'')).join('. ')}
   else if(box)txt=[...box.querySelectorAll('h3,p')].map(e=>e.textContent.trim()).join('. ');
   if(!txt)return;const u=new SpeechSynthesisUtterance(txt);u.lang=['en-US','es-US','fr-FR'][LI];u.rate=0.92;
   const v=sy.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith(LANGS[LI]));if(v)u.voice=v;
@@ -2487,7 +2549,7 @@ function init(){
   for(const b of $$('[data-pre]'))b.addEventListener('click',()=>arPreset(b.dataset.pre));
   $('#addBridge').addEventListener('click',addBridge);
   $('#micBtn').addEventListener('click',micStart);$('#recBtn').addEventListener('click',recToggle);$('#take').addEventListener('play',()=>complete('r_take'));
-  $('#blCard').addEventListener('change',blChange);
+  for(const b of $$('.blcard'))b.addEventListener('change',blChange);
   document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b)});
   const go=e=>{const h=e.target.closest('[data-go]');if(h){location.hash='#'+h.dataset.go}};
   $('#studio').addEventListener('click',go);$('#studio').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}});
